@@ -1,0 +1,12 @@
+lightgbm==4.7.0
+catboost==1.2.10
+numpy==2.3.5
+polars==2.2.0
+scipy==1.16.3
+pandas==2.3.3
+matplotlib==3.10.9
+plotly==6.5.2
+graphviz==0.21
+nbclient==0.11.0
+nbformat==5.11.1
+ipykernel==7.1.0

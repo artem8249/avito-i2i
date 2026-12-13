@@ -1,0 +1,94 @@
+{
+  "features": [
+    "revisit_score",
+    "revisit_rank",
+    "revisit_present",
+    "directional_score",
+    "directional_rank",
+    "directional_present",
+    "local_score",
+    "local_rank",
+    "local_present",
+    "source_count",
+    "directional_support",
+    "matching_seeds",
+    "view_count",
+    "view_age_h",
+    "favorite_count",
+    "favorite_age_h",
+    "favorited",
+    "repeat_interactions",
+    "same_location",
+    "local_contacts_7d",
+    "eligible_group_size"
+  ],
+  "input_sha256": {
+    "catalog.parquet": "e9f144e538038f80723afaa6fd7d5eba73859546c32f1db4a06a94bbec23a2ec",
+    "history.parquet": "064eb96a435bfb2b075ac5744e37f2988257cbfbed828635a073f6695a97f249",
+    "requests.parquet": "9ac8b89384fbeaa4dacfe8cb6a67a186ebaa0ab2f36410c2b91eb9022d084b36",
+    "requests_extra.parquet": "cef8e04ed6cf1c0963756e68762f4c74aefa9ff547d05dd9069f64b59ed230ae"
+  },
+  "output_sha256": {
+    "answer.csv": "2d4ed4294077a3c99f5c8b85f788f5e1d0bfbce5385a701b95090255a657f205",
+    "answer_extra.csv": "e1f35bd3bb64c53b723f9a9e51bc8f872fe91aef95a8458752891a0891297edf"
+  },
+  "models": {
+    "y40.cbm": "07ed7f33b3f5a2b4daff82d448a57f08f26f6d927fedab601bbea2ec681cf04d",
+    "e2.txt": "4401153f677f0b8bc100df711479aa13dd9a81fd78a2066d7d76ceb09857f9b9"
+  },
+  "fusion": {
+    "method": "weighted_rrf",
+    "top_k": 10,
+    "offset": 2,
+    "y40": 7,
+    "e2": 3
+  },
+  "y40": {
+    "training_days": [
+      3,
+      4,
+      5
+    ],
+    "buyer_blocks": [
+      0,
+      400
+    ],
+    "training_background": "G75",
+    "params": {
+      "loss_function": "YetiRank",
+      "task_type": "CPU",
+      "iterations": 80,
+      "depth": 5,
+      "learning_rate": 0.06,
+      "l2_leaf_reg": 5,
+      "random_seed": 42,
+      "thread_count": 3,
+      "allow_writing_files": false,
+      "verbose": false
+    }
+  },
+  "e2": {
+    "training_days": [
+      5
+    ],
+    "buyer_blocks": [
+      0,
+      100
+    ],
+    "params": {
+      "objective": "lambdarank",
+      "metric": "None",
+      "n_estimators": 101,
+      "learning_rate": 0.04,
+      "num_leaves": 15,
+      "min_child_samples": 40,
+      "reg_lambda": 2.0,
+      "random_state": 42,
+      "verbosity": -1,
+      "n_jobs": 3,
+      "force_col_wise": true,
+      "deterministic": true,
+      "lambdarank_truncation_level": 13
+    }
+  }
+}
